@@ -19,7 +19,13 @@ export class DetailsPage extends BasePage {
     
     // Wait for button to be visible on screen
     await this.driver.wait(
-      until.elementIsVisible(downloadButton),
+      async () => {
+        try {
+          return await downloadButton.isDisplayed();
+        } catch {
+          return false;
+        }
+      },
       20000
     );
     
